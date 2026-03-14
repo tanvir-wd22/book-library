@@ -8,7 +8,7 @@ const RootLayout = () => {
       <section className="mb-6 lg:mb-12">
         <Navbar></Navbar>
       </section>
-      <section className="mb-6 lg:mb-12">
+      <section className="max-w-6xl mx-auto mb-6 lg:mb-12">
         <Outlet></Outlet>
       </section>
       <section>
