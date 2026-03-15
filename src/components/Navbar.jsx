@@ -3,10 +3,15 @@ import { NavLink } from 'react-router';
 const Navbar = () => {
   const links = (
     <>
-      <NavLink to="/">Home</NavLink>
-      <NavLink to="/db">About</NavLink>
+      <li>
+        <NavLink to="/">Home</NavLink>
+      </li>
+      <li>
+        <NavLink to="/listedBooks">Listed Books</NavLink>
+      </li>
     </>
   );
+  
   return (
     <div>
       <div className="navbar bg-base-200 shadow-sm">
@@ -20,13 +25,12 @@ const Navbar = () => {
                 viewBox="0 0 24 24"
                 stroke="currentColor"
               >
-                {' '}
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth="2"
                   d="M4 6h16M4 12h8m-8 6h16"
-                />{' '}
+                />
               </svg>
             </div>
             <ul
@@ -36,13 +40,13 @@ const Navbar = () => {
               {links}
             </ul>
           </div>
-          <a className="btn btn-ghost text-xl">Book Library</a>
+          <button className="btn btn-ghost text-xl">Book Library</button>
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1 gap-3">{links}</ul>
         </div>
         <div className="navbar-end">
-          <a className="btn">Button</a>
+          <NavLink className="btn">Sign In</NavLink>
         </div>
       </div>
     </div>

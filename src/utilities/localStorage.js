@@ -16,7 +16,8 @@ const setBookToLS = (id) => {
     parsedBooks.push(id);
     const stringifiedBooks = JSON.stringify(parsedBooks);
     localStorage.setItem('readList', stringifiedBooks);
+    alert('book added to local storage');
   }
 };
 
-export { setBookToLS };
+export { setBookToLS, getBooksFromLS };
