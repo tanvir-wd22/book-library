@@ -1,6 +1,8 @@
 import { createBrowserRouter } from 'react-router';
 import RootLayout from '../layouts/RootLayout';
 import Home from '../pages/Home';
+import axios from 'axios';
+import SingleBookDetail from '../components/SingleBookDetail';
 
 let myrouter = createBrowserRouter([
   {
@@ -10,6 +12,18 @@ let myrouter = createBrowserRouter([
       {
         index: true,
         Component: Home,
+        loader: async () => {
+          const response = await axios.get('/booksData.json');
+          return response;
+        },
+      },
+      {
+        path: '/bookDetail/:id',
+        Component: SingleBookDetail,
+        loader: async () => {
+          const response = await axios.get('/booksData.json');
+          return response;
+        },
       },
     ],
   },
