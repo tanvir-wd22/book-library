@@ -1,4 +1,5 @@
 import { useLoaderData, useParams } from 'react-router';
+import { setBookToLS } from '../utilities/localStorage';
 
 const SingleBookDetail = () => {
   const { id } = useParams();
@@ -23,6 +24,15 @@ const SingleBookDetail = () => {
     tags,
   } = singleBookData;
   // console.log(singleBookData);
+
+  const handleMarkAsRead = (bookId) => {
+    // store book with id
+    // store that book id inside a array collection
+    // if book id already exist then show a alert
+    // if not exist then push that book id into a array collection
+    // console.log(bookId);
+    setBookToLS(bookId);
+  };
 
   return (
     <div>
@@ -76,7 +86,12 @@ const SingleBookDetail = () => {
                 </p>
               </div>
               <div className="flex gap-6 items-center">
-                <button className="btn btn-outline">Mark As Read</button>
+                <button
+                  onClick={() => handleMarkAsRead(bookId)}
+                  className="btn btn-outline"
+                >
+                  Mark As Read
+                </button>
                 <button className="btn btn-accent">Add To Wish List</button>
               </div>
             </div>
