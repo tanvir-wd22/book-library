@@ -1,5 +1,6 @@
 import { useLoaderData, useParams } from 'react-router';
 import { setBookToLS } from '../utilities/localStorage';
+import { setBookIdToLS } from '../utilities/localStorage2';
 
 const SingleBookDetail = () => {
   const { id } = useParams();
@@ -32,6 +33,11 @@ const SingleBookDetail = () => {
     // if not exist then push that book id into a array collection
     // console.log(bookId);
     setBookToLS(bookId);
+  };
+
+  const handleAddToWishList = (bookId) => {
+    // console.log(bookId)
+    setBookIdToLS(bookId);
   };
 
   return (
@@ -92,7 +98,12 @@ const SingleBookDetail = () => {
                 >
                   Mark As Read
                 </button>
-                <button className="btn btn-accent">Add To Wish List</button>
+                <button
+                  onClick={() => handleAddToWishList(bookId)}
+                  className="btn btn-accent"
+                >
+                  Add To Wish List
+                </button>
               </div>
             </div>
           </div>

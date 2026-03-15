@@ -4,36 +4,56 @@ import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 import { getBooksFromLS } from '../utilities/localStorage';
 import SingleBook from '../components/SingleBook';
+import { getBooksIdFromLS } from '../utilities/localStorage2';
 
 const ListedBooks = () => {
   const loadedBooks = useLoaderData();
   //   console.log(loadedBooks.data);
   const [readList, setReadList] = useState([]);
   // console.log(readList);
+  const [wishList, setWishList] = useState([]);
+  // console.log(wishList);
   const [sortType, setSortType] = useState('');
   const handleSort = (type) => {
     setSortType(type);
     if (type === 'pages') {
+      // readlist
       const sortByPages = [...readList].sort(
         (a, b) => a.totalPages - b.totalPages
       );
       setReadList(sortByPages);
+      // wishlist
+      const pagesSorted = [...wishList].sort(
+        (x, y) => x.totalPages - y.totalPages
+      );
+      setWishList(pagesSorted);
     }
 
     if (type === 'ratings') {
+      // readlist
       const sortByRatings = [...readList].sort((a, b) => a.rating - b.rating);
       setReadList(sortByRatings);
+      // wishlit
+      const ratingsSorted = [...wishList].sort((x, y) => x.rating - y.rating);
+      setWishList(ratingsSorted);
     }
   };
 
   useEffect(() => {
     function manageSideEffects() {
-      const localStoredBooks = getBooksFromLS();
-      //   console.log(typeof localStoredBooks[0]);
-      const readListBooks = loadedBooks.data.filter((bookElement) =>
-        localStoredBooks.includes(bookElement.bookId)
+      // read list
+      const lsReadList = getBooksFromLS();
+      const stateReadList = loadedBooks.data.filter((bookElement) =>
+        lsReadList.includes(bookElement.bookId)
       );
-      setReadList(readListBooks);
+      setReadList(stateReadList);
+
+      // wish list
+      const lsWishList = getBooksIdFromLS();
+      const stateWishList = loadedBooks.data.filter((bookElement) =>
+        lsWishList.includes(bookElement.bookId)
+      );
+      setWishList(stateWishList);
     }
     manageSideEffects();
   }, [loadedBooks]);
@@ -82,7 +102,17 @@ const ListedBooks = () => {
             </div>
           </TabPanel>
           <TabPanel>
-            <h2>Any content 2</h2>
+            <h2 className="text-xl font-medium text-center my-3">
+              Books added to wish list : {wishList.length}
+            </h2>
+            <div className="grid gap-6 grid-cols-1 w-full sm:w-2/3 lg:w-1/3">
+              {wishList.map((bookElement) => (
+                <SingleBook
+                  key={bookElement.bookId}
+                  bookElement={bookElement}
+                ></SingleBook>
+              ))}
+            </div>
           </TabPanel>
         </Tabs>
       </section>
